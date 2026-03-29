@@ -1,0 +1,193 @@
+
+ # Here are Python solutions for the 8 tasks in the internship assignment: 
+
+# 1... (Sum of Two Numbers)
+
+# def sum_numbers():
+#     a = int(input("Enter first number: "))
+#     b = int(input("Enter second number: "))
+#     print(f"Sum: {a + b}")
+# sum_numbers()
+
+#  2...... ( Odd or Even Checker)
+
+# def check_odd_even():
+#     num = int(input("Enter a number: "))
+#     print("Even" if num % 2 == 0 else "Odd")
+# check_odd_even()
+
+
+# 3..... (Factorial Calculation)
+
+# def factorial(n):
+#     return 1 if n == 0 else n * factorial(n-1)
+# def factorial_loop(n):
+#     fact = 1
+#     for i in range(1, n+1): fact *= i
+#     return fact
+# print(factorial(5))  # recursive
+# print(factorial_loop(5))  # loop
+
+# 4...... (Fibonacci Sequence)
+
+# def fibonacci(n):
+#     a, b = 0, 1
+#     for _ in range(n):
+#         print(a, end=" ")
+#         a, b = b, a + b
+# fibonacci(10)
+
+#  5....( String Reverse)
+
+# def reverse_string():
+#     s = input("Enter a string: ")
+#     print(s[::-1])
+# reverse_string()
+
+#  6.... (Palindrome Check)
+
+# def is_palindrome():
+#     word = input("Enter a word: ")
+#     print("Palindrome" if word == word[::-1] else "Not Palindrome")
+# is_palindrome()
+
+# 7....(Leap Year Check)
+
+# def is_leap_year():
+#     year = int(input("Enter year: "))
+#     print("Leap Year" if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) else "Not Leap Year")
+# is_leap_year()
+
+
+#  8......(Armstrong Number)
+# def is_armstrong(num):
+#     order = len(str(num))
+#     sum_val = sum(int(digit)**order for digit in str(num))
+#     return num == sum_val
+# num = 153
+# print("Armstrong" if is_armstrong(num) else "Not Armstrong")
+
+ import csv
+import os
+
+# Function to add an expense
+def add_expense(desc, amount):
+    with open("expenses.csv", "a", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([desc, amount])
+    print(f"Expense added: {desc} - ₹{amount}")
+
+# Function to view all expenses
+def view_expenses():
+    if not os.path.exists("expenses.csv"):
+        print("No expenses recorded yet.")
+        return
+    with open("expenses.csv", "r") as f:
+        reader = csv.reader(f)
+        print("All Expenses:")
+        for row in reader:
+            print(f"Description: {row[0]}, Amount: ₹{row[1]}")
+
+# Function to calculate total expenses
+def total_expenses():
+    total = 0
+    if not os.path.exists("expenses.csv"):
+        print("No expenses to calculate.")
+        return 0
+    with open("expenses.csv", "r") as f:
+        reader = csv.reader(f)
+        for row in reader:
+            total += float(row[1])
+    print(f"Total amount spent: ₹{total}")
+    return total
+
+# Main CLI menu
+def main():
+    while True:
+        print("\nExpense Tracker Menu:")
+        print("1. Add an expense")
+        print("2. View all expenses")
+        print("3. View total spent")
+        print("4. Exit")
+        choice = input("Choose an option: ")
+        
+        if choice == "1":
+            desc = input("Enter expense description: ")
+            amount = input("Enter amount: ")
+            add_expense(desc, amount)
+        elif choice == "2":
+            view_expenses()
+        elif choice == "3":
+            total_expenses()
+        elif choice == "4":
+            print("Exiting...")
+            break
+        else:
+            print("Invalid choice. Try again.")
+
+# Run the program
+if _name_ == "_main_":
+    main()
+
+
+    import csv
+import os
+
+# Function to add an expense
+def add_expense(desc, amount):
+    with open("expenses.csv", "a", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([desc, amount])
+    print(f"Expense added: {desc} - ₹{amount}")
+
+# Function to view all expenses
+def view_expenses():
+    if not os.path.exists("expenses.csv"):
+        print("No expenses recorded yet.")
+        return
+    with open("expenses.csv", "r") as f:
+        reader = csv.reader(f)
+        print("All Expenses:")
+        for row in reader:
+            print(f"Description: {row[0]}, Amount: ₹{row[1]}")
+
+# Function to calculate total expenses
+def total_expenses():
+    total = 0
+    if not os.path.exists("expenses.csv"):
+        print("No expenses to calculate.")
+        return 0
+    with open("expenses.csv", "r") as f:
+        reader = csv.reader(f)
+        for row in reader:
+            total += float(row[1])
+    print(f"Total amount spent: ₹{total}")
+    return total
+
+# Main CLI menu
+def main():
+    while True:
+        print("\nExpense Tracker Menu:")
+        print("1. Add an expense")
+        print("2. View all expenses")
+        print("3. View total spent")
+        print("4. Exit")
+        choice = input("Choose an option: ")
+        
+        if choice == "1":
+            desc = input("Enter expense description: ")
+            amount = input("Enter amount: ")
+            add_expense(desc, amount)
+        elif choice == "2":
+            view_expenses()
+        elif choice == "3":
+            total_expenses()
+        elif choice == "4":
+            print("Exiting...")
+            break
+        else:
+            print("Invalid choice. Try again.")
+
+# Run the program
+if _name_ == "_main_":
+    main()   
